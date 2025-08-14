@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azaadi Offer - Free SIM Data</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        
+        :root {
+            --green: #006400;
+            --white: #ffffff;
+            --light: #f5f5f5;
+            --red: #ff0000;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Ad Slots */
+        .ad-slot {
+            width: 100%;
+            height: 90px;
+            background-color: #eee;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #999;
+        }
+        
+        /* Welcome Screen */
+        #welcomeScreen {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        #welcomeScreen h1 {
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+        
+        #welcomeScreen p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .channel-btn {
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .countdown {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            color: var(--green);
+            font-weight: bold;
+            display: none;
+        }
+        
+        /* Offer Screen */
+        #offerScreen {
+            display: none;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px 0;
+        }
+        
+        h1 {
+            color: var(--green);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .offer-box {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--green);
+            margin-bottom: 15px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input[type="tel"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .options {
+            margin: 20px 0;
+        }
+        
+        .option {
+            border: 2px solid var(--green);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .option.selected {
+            background-color: rgba(0, 100, 0, 0.1);
+        }
+        
+        .option h3 {
+            margin: 0 0 5px 0;
+            color: var(--green);
+        }
+        
+        .btn {
+            background-color: var(--green);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* OTP Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            animation: slideUp 0.4s;
+            position: relative;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); }
+            to { transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .otp-container {
+            margin: 20px 0;
+        }
+        
+        .otp-input {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .otp-input input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .resend-otp {
+            color: var(--green);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .error-message {
+            color: var(--red);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* Success Modal */
+        #successModal {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(0, 100, 0, 0.1);
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        #successModal h3 {
+            color: var(--green);
+        }
+        
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .ad-slot {
+                height: 70px;
+            }
+            
+            .otp-input input {
+                width: 40px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Ad Slot -->
+    <div class="ad-slot">
+        <p><script type="text/javascript">
+	atOptions = {
+		'key' : 'e8ae9edc318023371064c7b12908184a',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//yapabbreviate.com/e8ae9edc318023371064c7b12908184a/invoke.js"></script></p>
+    </div>
+    
+    <div class="container">
+        <!-- Welcome Screen (First Screen) -->
+        <div id="welcomeScreen">
+            <h1>🎉 Azaadi Offer - Free SIM Data</h1>
+            <p>Free data hasil karne ke liye hamare WhatsApp channel ko follow karein!</p>
+            
+            <button class="channel-btn" onclick="followChannel()">
+                <i class="fab fa-whatsapp"></i> Follow Channel
+            </button>
+            
+            <div class="countdown" id="countdown">
+                Offer screen in: <span id="countdownNumber">10</span> seconds
+            </div>
+        </div>
+        
+        <!-- Offer Screen (Hidden Initially) -->
+        <div id="offerScreen">
+            <header>
+                <h1>🎉 Azaadi Offer - Free SIM Data</h1>
+                <p>Celebrate Independence Day with free data!</p>
+            </header>
+            
+            <div class="offer-box">
+                <div class="input-group">
+                    <label for="phone">Enter your mobile number:</label>
+                    <input type="tel" id="phone" placeholder="03001234567">
+                </div>
+                
+                <div class="options">
+                    <div class="option" onclick="selectOffer(this)">
+                        <h3>10GB Free Data</h3>
+                        <p>30 days validity</p>
+                    </div>
+                    
+                    <div class="option" onclick="selectOffer(this)">
+                        <h3>5GB Data + 100 SMS</h3>
+                        <p>30 days validity</p>
+                    </div>
+                    
+                    <div class="option" onclick="selectOffer(this)">
+                        <h3>2GB Data + 500 Minutes</h3>
+                        <p>30 days validity</p>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="showOtpModal()">Get Now</button>
+                
+                <!-- Success Message -->
+                <div id="successModal">
+                    <h3>✅ Mubarak Ho!</h3>
+                    <p>Aap ka offer successfully claim ho gaya hai!</p>
+                    <p>Reference #: <strong>PAK2023<span id="refNumber">1234</span></strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer Ad Slot -->
+    <div class="ad-slot">
+        <p><script type="text/javascript">
+	atOptions = {
+		'key' : 'e8ae9edc318023371064c7b12908184a',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//yapabbreviate.com/e8ae9edc318023371064c7b12908184a/invoke.js"></script></p>
+    </div>
+    
+    <!-- OTP Modal -->
+    <div class="modal" id="otpModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('otpModal')">&times;</button>
+            <h3>OTP Verification</h3>
+            <p>We've sent a 6-digit OTP to <strong id="userNumber">+92XXXXXXXXXX</strong></p>
+            
+            <div class="otp-container">
+                <div class="otp-input">
+                    <input type="text" maxlength="1" pattern="[0-9]" id="otp1">
+                    <input type="text" maxlength="1" pattern="[0-9]" id="otp2">
+                    <input type="text" maxlength="1" pattern="[0-9]" id="otp3">
+                    <input type="text" maxlength="1" pattern="[0-9]" id="otp4">
+                    <input type="text" maxlength="1" pattern="[0-9]" id="otp5">
+                    <input type="text" maxlength="1" pattern="[0-9]" id="otp6">
+                </div>
+                
+                <p class="error-message" id="otpError">Invalid OTP! Please try again</p>
+                
+                <p class="resend-otp" onclick="resendOtp()">Resend OTP</p>
+            </div>
+            
+            <button class="btn" onclick="verifyOtp()">Verify</button>
+        </div>
+    </div>
+    
+    <!-- WhatsApp Float Button -->
+    <a href="https://whatsapp.com/channel/0029VbBMcgRGU3BCtQExnw29" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        // Select offer
+        function selectOffer(element) {
+            // Remove selected class from all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+        }
+        
+        // Follow WhatsApp channel
+        function followChannel() {
+            // Replace with your actual WhatsApp channel link
+            window.open('https://whatsapp.com/channel/0029VbBMcgRGU3BCtQExnw29', '_blank');
+            
+            // Show countdown
+            document.getElementById('countdown').style.display = 'block';
+            
+            // Start countdown
+            let seconds = 10;
+            const countdownElement = document.getElementById('countdownNumber');
+            countdownElement.textContent = seconds;
+            
+            const timer = setInterval(() => {
+                seconds--;
+                countdownElement.textContent = seconds;
+                
+                if(seconds <= 0) {
+                    clearInterval(timer);
+                    // Hide welcome screen, show offer screen
+                    document.getElementById('welcomeScreen').style.display = 'none';
+                    document.getElementById('offerScreen').style.display = 'block';
+                }
+            }, 1000);
+        }
+        
+        // Show OTP modal
+        function showOtpModal() {
+            const phone = document.getElementById('phone').value;
+            const selected = document.querySelector('.option.selected');
+            
+            // Simple validation
+            if (!phone || phone.length < 11) {
+                alert('Please enter a valid mobile number');
+                return;
+            }
+            
+            if (!selected) {
+                alert('Please select an offer');
+                return;
+            }
+            
+            // Display user number in modal
+            document.getElementById('userNumber').textContent = `+92${phone.substring(1)}`;
+            
+            // Show modal
+            document.getElementById('otpModal').style.display = 'flex';
+            
+            // Clear previous OTP inputs and error
+            const otpInputs = document.querySelectorAll('.otp-input input');
+            otpInputs.forEach(input => input.value = '');
+            document.getElementById('otpError').style.display = 'none';
+            
+            // Auto-focus first OTP input
+            otpInputs[0].focus();
+            
+            // Set up OTP input navigation
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', () => {
+                    if (input.value.length === 1 && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                });
+                
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && input.value.length === 0 && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+            });
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Resend OTP
+        function resendOtp() {
+            alert('OTP resent to your number (Check Sms or Whatsapp)');
+        }
+        
+        // Verify OTP
+        function verifyOtp() {
+            const otpInputs = document.querySelectorAll('.otp-input input');
+            let enteredOtp = '';
+            let otpComplete = true;
+            
+            // Check if all OTP fields are filled
+            otpInputs.forEach(input => {
+                if (!input.value) {
+                    otpComplete = false;
+                }
+                enteredOtp += input.value;
+            });
+            
+            if (!otpComplete) {
+                document.getElementById('otpError').textContent = 'Please enter complete 6-digit OTP';
+                document.getElementById('otpError').style.display = 'block';
+                return;
+            }
+            
+            // Always show invalid OTP message
+            document.getElementById('otpError').textContent = 'Invalid OTP! Please try again';
+            document.getElementById('otpError').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
